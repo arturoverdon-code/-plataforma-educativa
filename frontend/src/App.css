@@ -1,0 +1,203 @@
+
+/* Configuración general */
+#root {
+  min-height: 100vh;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6fa;
+  color: #1f2937;
+}
+
+/* Barra superior */
+.header {
+  height: 70px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8%;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #2563eb;
+}
+
+.navigation {
+  display: flex;
+  gap: 30px;
+}
+
+.navigation a {
+  text-decoration: none;
+  color: #4b5563;
+  font-size: 15px;
+}
+
+.navigation a:hover {
+  color: #2563eb;
+}
+
+.user {
+  background-color: #eff6ff;
+  color: #2563eb;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+/* Contenido principal */
+.main {
+  width: 84%;
+  max-width: 1200px;
+  margin: 40px auto;
+}
+
+/* Bienvenida */
+.welcome {
+  margin-bottom: 30px;
+}
+
+.welcome h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.welcome p {
+  color: #6b7280;
+  font-size: 16px;
+}
+
+/* Tarjeta del curso */
+.course {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  margin-bottom: 35px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.course h2 {
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+.course p {
+  color: #6b7280;
+  margin-bottom: 25px;
+}
+
+/* Progreso */
+.progress {
+  margin-bottom: 25px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.progress-bar {
+  height: 9px;
+  background-color: #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-value {
+  width: 0%;
+  height: 100%;
+  background-color: #2563eb;
+}
+
+/* Botón */
+.course button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.course button:hover {
+  background-color: #1d4ed8;
+}
+
+/* Unidades */
+.units h2 {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.unit {
+  background-color: #ffffff;
+  padding: 22px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #e5e7eb;
+}
+
+.unit h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.unit p {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.unit span {
+  color: #2563eb;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 700px) {
+  .header {
+    padding: 15px 5%;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .navigation {
+    order: 3;
+    width: 100%;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .main {
+    width: 90%;
+    margin: 25px auto;
+  }
+
+  .welcome h1 {
+    font-size: 24px;
+  }
+
+  .unit {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+}

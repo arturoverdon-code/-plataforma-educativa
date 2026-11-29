@@ -1,0 +1,13 @@
+# Credenciales
+backend/.env
+
+# Entorno virtual de Python
+backend/.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# React y Node
+frontend/node_modules/
+frontend/dist/
