@@ -1,0 +1,248 @@
+
+/* CONTENEDOR PRINCIPAL */
+
+.teacher-unit-detail {
+  width: 100%;
+  animation: unitFadeIn 0.3s ease;
+}
+
+@keyframes unitFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* BOTÓN VOLVER */
+
+.teacher-unit-detail > button:first-child {
+  padding: 9px 15px;
+  margin-bottom: 25px;
+  border: 1px solid #DCE8DF;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #315443;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.teacher-unit-detail > button:first-child:hover {
+  background: #EAF4ED;
+  border-color: #9BC8A9;
+}
+
+/* ENCABEZADO */
+
+.teacher-unit-detail .teacher-section-heading {
+  margin-bottom: 30px;
+}
+
+.teacher-unit-detail .teacher-section-heading h2 {
+  margin: 0 0 8px;
+  color: #183F2D;
+  font-size: 27px;
+}
+
+.teacher-unit-detail .teacher-section-heading p {
+  color: #718579;
+  font-size: 14px;
+}
+
+/* FORMULARIO DE CREACIÓN */
+
+.lesson-create-section {
+  padding: 23px;
+  margin-bottom: 30px;
+  border: 1px solid #DCE8DF;
+  border-radius: 12px;
+  background: #FFFFFF;
+}
+
+.lesson-create-section h3 {
+  margin: 0 0 16px;
+  color: #244A35;
+  font-size: 17px;
+}
+
+.lesson-create-section form {
+  display: flex;
+  gap: 12px;
+}
+
+.lesson-create-section input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #D5E2D9;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.lesson-create-section input:focus {
+  border-color: #39845D;
+  box-shadow: 0 0 0 3px rgba(57, 132, 93, 0.12);
+}
+
+.lesson-create-section button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #176B4D;
+  color: #FFFFFF;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.lesson-create-section button:hover:not(:disabled) {
+  background: #10573D;
+}
+
+.lesson-create-section button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* LISTA DE LECCIONES */
+
+.teacher-unit-detail > h3 {
+  margin-bottom: 17px;
+  color: #244A35;
+  font-size: 19px;
+}
+
+.teacher-lesson-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 19px 21px;
+  margin-bottom: 13px;
+  border: 1px solid #DCE8DF;
+  border-radius: 11px;
+  background: #FFFFFF;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.teacher-lesson-card:hover {
+  border-color: #A9CDB3;
+  box-shadow: 0 3px 12px rgba(25, 75, 49, 0.06);
+}
+
+.teacher-lesson-card h4 {
+  margin: 0 0 9px;
+  color: #244A35;
+  font-size: 15px;
+}
+
+.teacher-lesson-card > div:first-child span {
+  color: #718579;
+  font-size: 12px;
+}
+
+/* ESTADOS */
+
+.lesson-list-status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px !important;
+  font-weight: 700;
+}
+
+.lesson-list-status.published {
+  background: #E5F5EA;
+  color: #207344 !important;
+}
+
+.lesson-list-status.draft {
+  background: #FFF4DF;
+  color: #94620B !important;
+}
+
+/* ACCIONES */
+
+.teacher-lesson-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.teacher-lesson-actions button {
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid #D5E2D9;
+  border-radius: 7px;
+  background: #FFFFFF;
+  color: #315443;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.teacher-lesson-actions button:hover:not(:disabled) {
+  border-color: #8DB99A;
+  background: #EFF7F1;
+}
+
+.teacher-lesson-actions button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.teacher-lesson-actions button:first-child {
+  border-color: #176B4D;
+  background: #176B4D;
+  color: #FFFFFF;
+}
+
+.teacher-lesson-actions button:first-child:hover {
+  background: #10573D;
+}
+
+/* MENSAJES */
+
+.teacher-unit-detail > p {
+  font-size: 13px;
+}
+
+.teacher-unit-detail > p[style*="red"] {
+  color: #A83232 !important;
+}
+
+.teacher-unit-detail > p[style*="green"] {
+  color: #207344 !important;
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 700px) {
+  .lesson-create-section form {
+    flex-direction: column;
+  }
+
+  .lesson-create-section button {
+    min-height: 43px;
+  }
+
+  .teacher-lesson-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .teacher-lesson-actions {
+    width: 100%;
+  }
+}

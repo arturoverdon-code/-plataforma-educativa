@@ -1,0 +1,91 @@
+/* ==========================================
+   ELIMINAR LECCIÓN
+========================================== */
+
+.lesson-delete-confirmation {
+  width: 100%;
+  margin-top: 16px;
+  padding: 20px;
+  border: 1px solid #f0d6d6;
+  border-radius: 13px;
+  background: #fffafa;
+}
+
+.lesson-delete-content h4 {
+  margin: 0 0 10px;
+  color: #842f2f;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.lesson-delete-content p {
+  margin: 0 0 10px;
+  color: #765454;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.lesson-delete-content strong {
+  color: #8f3434;
+}
+
+.lesson-delete-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.lesson-delete-actions button {
+  padding: 10px 16px;
+  border-radius: 9px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lesson-delete-actions button:first-child {
+  border: 1px solid #dedede;
+  background: #ffffff;
+  color: #555555;
+}
+
+.lesson-delete-actions button:first-child:hover:not(:disabled) {
+  background: #f4f4f4;
+}
+
+.lesson-delete-actions button:last-child {
+  border: 1px solid #b54747;
+  background: #b54747;
+  color: #ffffff;
+}
+
+.lesson-delete-actions button:last-child:hover:not(:disabled) {
+  border-color: #963737;
+  background: #963737;
+}
+
+.lesson-delete-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+  .lesson-delete-confirmation {
+    padding: 16px;
+  }
+
+  .lesson-delete-actions {
+    justify-content: flex-start;
+  }
+
+  .lesson-delete-actions button {
+    flex: 1;
+  }
+}

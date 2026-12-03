@@ -1,0 +1,482 @@
+
+/* ========================================
+   CONTENEDOR PRINCIPAL
+======================================== */
+
+.lesson-editor {
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid #DCE8DF;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(25, 75, 49, 0.05);
+}
+
+/* ========================================
+   BARRA DE HERRAMIENTAS
+======================================== */
+
+.lesson-editor-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 16px;
+  background: #F7FAF8;
+  border-bottom: 1px solid #E2EBE5;
+}
+
+.lesson-editor-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 8px 13px;
+  border: 1px solid #DCE8DF;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #315443;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lesson-editor-toolbar button:hover {
+  background: #EAF4ED;
+  border-color: #9BC8A9;
+  color: #176B4D;
+}
+
+.lesson-editor-toolbar button:active {
+  transform: scale(0.97);
+}
+
+.lesson-editor-toolbar button.active {
+  background: #176B4D;
+  border-color: #176B4D;
+  color: #FFFFFF;
+}
+
+.lesson-editor-toolbar button:focus-visible {
+  outline: 3px solid rgba(23, 107, 77, 0.2);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   ÁREA DE ESCRITURA
+======================================== */
+
+.lesson-editor-content {
+  padding: 30px;
+  min-height: 450px;
+  background: #FFFFFF;
+  color: #263D31;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.lesson-editor-content .tiptap {
+  min-height: 390px;
+  outline: none;
+}
+
+/* ========================================
+   TÍTULOS Y PÁRRAFOS
+======================================== */
+
+.lesson-editor-content .tiptap h1 {
+  margin: 28px 0 16px;
+  color: #174D37;
+  font-size: 32px;
+  line-height: 1.3;
+}
+
+.lesson-editor-content .tiptap h2 {
+  margin: 25px 0 13px;
+  color: #176B4D;
+  font-size: 25px;
+  line-height: 1.4;
+}
+
+.lesson-editor-content .tiptap h3 {
+  margin: 22px 0 12px;
+  color: #315443;
+  font-size: 20px;
+}
+
+.lesson-editor-content .tiptap p {
+  margin: 13px 0;
+}
+
+/* ========================================
+   LISTAS
+======================================== */
+
+.lesson-editor-content .tiptap ul,
+.lesson-editor-content .tiptap ol {
+  padding-left: 28px;
+  margin: 16px 0;
+}
+
+.lesson-editor-content .tiptap li {
+  padding-left: 5px;
+  margin: 7px 0;
+}
+
+.lesson-editor-content .tiptap li p {
+  margin: 4px 0;
+}
+
+/* ========================================
+   BLOQUES DE CÓDIGO
+======================================== */
+
+.lesson-editor-content .tiptap pre {
+  padding: 20px;
+  margin: 20px 0;
+  overflow-x: auto;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  background: #1E293B;
+  color: #E2E8F0;
+  font-family: Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.lesson-editor-content .tiptap code {
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: #EDF2EE;
+  color: #176B4D;
+  font-family: Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.lesson-editor-content .tiptap pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
+/* ========================================
+   IMÁGENES
+======================================== */
+
+.lesson-editor-content .tiptap img {
+  display: block;
+  max-width: 100%;
+  max-height: 550px;
+  height: auto;
+  margin: 26px auto;
+  border: 1px solid #E2EBE5;
+  border-radius: 12px;
+  object-fit: contain;
+  box-shadow: 0 4px 14px rgba(25, 75, 49, 0.08);
+}
+
+.lesson-editor-content .tiptap img.ProseMirror-selectednode {
+  outline: 3px solid #176B4D;
+  outline-offset: 3px;
+}
+
+.lesson-editor-content .tiptap p:has(img) {
+  margin: 24px 0;
+}
+
+/* ========================================
+   SEPARADORES
+======================================== */
+
+.lesson-editor-content .tiptap hr {
+  margin: 28px 0;
+  border: none;
+  border-top: 1px solid #DCE8DF;
+}
+
+/* ========================================
+   DISEÑO RESPONSIVO
+======================================== */
+
+@media (max-width: 650px) {
+  .lesson-editor-toolbar {
+    gap: 6px;
+    padding: 10px;
+  }
+
+  .lesson-editor-toolbar button {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+
+  .lesson-editor-content {
+    padding: 18px;
+    min-height: 350px;
+  }
+
+  .lesson-editor-content .tiptap h1 {
+    font-size: 26px;
+  }
+
+  .lesson-editor-content .tiptap h2 {
+    font-size: 22px;
+  }
+}
+
+/* ========================================
+   FIGURAS Y PIES DE IMAGEN
+======================================== */
+
+.lesson-editor-content .tiptap figure.lesson-image-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin: 28px auto;
+  padding: 12px;
+  border: 1px solid #E2EBE5;
+  border-radius: 12px;
+  background: #FAFCFA;
+}
+
+.lesson-editor-content .tiptap figure.lesson-image-figure img {
+  display: block;
+  max-width: 100%;
+  max-height: 500px;
+  height: auto;
+  margin: 0 auto;
+  border: none;
+  border-radius: 8px;
+  box-shadow: none;
+  object-fit: contain;
+}
+
+.lesson-editor-content .tiptap figure.lesson-image-figure figcaption {
+  width: 100%;
+  padding: 12px 8px 2px;
+  color: #718579;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.lesson-editor-content .tiptap figure.lesson-image-figure.ProseMirror-selectednode {
+  outline: 2px solid #39845D;
+  outline-offset: 3px;
+  border-color: #9BC8A9;
+}
+
+/* ========================================
+   PANEL DE HERRAMIENTAS MATEMÁTICAS
+======================================== */
+
+.lesson-math-panel {
+  padding: 14px 16px;
+  background: #F2F7F3;
+  border-bottom: 1px solid #DCE8DF;
+}
+
+.lesson-math-panel-title {
+  margin: 0 0 12px;
+  color: #315443;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lesson-math-panel-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lesson-math-panel-group button {
+  min-width: 48px;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid #DCE8DF;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #176B4D;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lesson-math-panel-group button:hover {
+  background: #E1F0E5;
+  border-color: #9BC8A9;
+}
+
+.lesson-math-panel-group button:active {
+  transform: scale(0.96);
+}
+
+.lesson-math-panel-group button:focus-visible {
+  outline: 3px solid rgba(23, 107, 77, 0.2);
+  outline-offset: 2px;
+}
+
+.lesson-math-panel-description {
+  margin: 10px 0 0;
+  color: #829187;
+  font-size: 12px;
+}
+
+@media (max-width: 650px) {
+  .lesson-math-panel {
+    padding: 12px;
+  }
+
+  .lesson-math-panel-group {
+    gap: 6px;
+  }
+
+  .lesson-math-panel-group button {
+    min-width: 42px;
+    padding: 8px;
+  }
+}
+
+/* ========================================
+   PANEL DE HERRAMIENTAS DE TABLAS
+======================================== */
+
+.lesson-table-panel {
+  padding: 14px 16px;
+  background: #F2F7F3;
+  border-bottom: 1px solid #DCE8DF;
+}
+
+.lesson-table-panel-title {
+  margin: 0 0 12px;
+  color: #315443;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lesson-table-panel-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lesson-table-panel-group button {
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid #DCE8DF;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #176B4D;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lesson-table-panel-group button:hover:not(:disabled) {
+  background: #E1F0E5;
+  border-color: #9BC8A9;
+}
+
+.lesson-table-panel-group button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.lesson-table-panel-group button:focus-visible {
+  outline: 3px solid rgba(23, 107, 77, 0.2);
+  outline-offset: 2px;
+}
+
+.lesson-table-panel-description {
+  margin: 10px 0 0;
+  color: #829187;
+  font-size: 12px;
+}
+
+
+/* ========================================
+   TABLAS DENTRO DEL EDITOR
+======================================== */
+
+.lesson-editor-content .tiptap table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin: 20px 0;
+  overflow: hidden;
+}
+
+.lesson-editor-content .tiptap table td,
+.lesson-editor-content .tiptap table th {
+  min-width: 1em;
+  border: 1px solid #C8D9CE;
+  padding: 10px 12px;
+  position: relative;
+  vertical-align: top;
+  box-sizing: border-box;
+}
+
+.lesson-editor-content .tiptap table th {
+  background: #E7F1E9;
+  color: #315443;
+  font-weight: 700;
+  text-align: left;
+}
+
+.lesson-editor-content .tiptap table td {
+  background: #FFFFFF;
+}
+
+.lesson-editor-content .tiptap table p {
+  margin: 0;
+}
+
+.lesson-editor-content .tiptap table .selectedCell {
+  background: #E1F0E5;
+}
+
+/* Controles para cambiar el ancho de columnas */
+
+.lesson-editor-content .tiptap .column-resize-handle {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  bottom: -2px;
+  width: 4px;
+  background-color: #27966A;
+  pointer-events: none;
+}
+
+.lesson-editor-content .tiptap .tableWrapper {
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+/* Diseño adaptable */
+
+@media (max-width: 650px) {
+  .lesson-table-panel {
+    padding: 12px;
+  }
+
+  .lesson-table-panel-group {
+    gap: 6px;
+  }
+
+  .lesson-table-panel-group button {
+    padding: 8px;
+    font-size: 12px;
+  }
+
+  .lesson-editor-content .tiptap table td,
+  .lesson-editor-content .tiptap table th {
+    padding: 7px;
+  }
+}

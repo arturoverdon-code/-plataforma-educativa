@@ -13,3 +13,4 @@ from models.assessment_exercise import AssessmentExercise
 from models.assessment_attempt import AssessmentAttempt
 from models.assessment_answer import AssessmentAnswer
 from models.lesson_progress import LessonProgress
+from models.library_resource import LibraryResource

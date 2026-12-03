@@ -1,103 +1,328 @@
 
-/* Configuración general */
-#root {
-  min-height: 100vh;
-}
+/* ========================================
+   ESTILOS GENERALES
+======================================== */
 
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
-body {
-  font-family: Arial, sans-serif;
-  background-color: #f4f6fa;
-  color: #1f2937;
+.app {
+  min-height: 100vh;
+  background: #F5F8F6;
 }
 
-/* Barra superior */
+.main {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+  padding: 35px 0 60px;
+}
+
+/* ========================================
+   ENCABEZADO GENERAL
+======================================== */
+
 .header {
-  height: 70px;
-  background-color: #ffffff;
+  min-height: 76px;
+  padding: 0 5%;
+  background: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 8%;
-  border-bottom: 1px solid #e5e7eb;
+  gap: 25px;
+  border-bottom: 1px solid #E5EDE8;
+  position: relative;
+  z-index: 10;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #176B4D;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  font-weight: 800;
 }
 
 .logo {
-  font-size: 22px;
-  font-weight: bold;
-  color: #2563eb;
+  font-size: 21px;
+  font-weight: 750;
+  color: #203D30;
+}
+
+.logo span {
+  color: #21865F;
 }
 
 .navigation {
   display: flex;
-  gap: 30px;
+  align-items: center;
+  gap: 32px;
 }
 
 .navigation a {
   text-decoration: none;
-  color: #4b5563;
-  font-size: 15px;
+  color: #64756B;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
 }
 
-.navigation a:hover {
-  color: #2563eb;
+.navigation a:hover,
+.navigation a.active {
+  color: #21865F;
 }
+
+/* ========================================
+   USUARIO Y MENÚ DESPLEGABLE
+======================================== */
 
 .user {
-  background-color: #eff6ff;
-  color: #2563eb;
-  padding: 10px 18px;
-  border-radius: 20px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.user-menu-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 11px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
   font-size: 14px;
+  font-weight: 500;
+  color: #33483C;
+  transition: background 0.2s, border-color 0.2s;
 }
 
-/* Contenido principal */
-.main {
-  width: 84%;
-  max-width: 1200px;
-  margin: 40px auto;
+.user-menu-button:hover,
+.user-menu-button[aria-expanded="true"] {
+  background: #F0F6F2;
+  border-color: #E0EBE3;
 }
 
-/* Bienvenida */
+.user-avatar {
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #E8F5EE;
+  color: #176B4D;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.user-name {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-arrow {
+  color: #718177;
+  font-size: 17px;
+  transition: transform 0.2s;
+}
+
+.user-arrow.open {
+  transform: rotate(180deg);
+}
+
+.user-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 245px;
+  padding: 9px;
+  background: #FFFFFF;
+  border: 1px solid #E2EBE5;
+  border-radius: 13px;
+  box-shadow: 0 12px 30px rgba(20, 55, 36, 0.12);
+  z-index: 100;
+  animation: dropdown-appear 0.18s ease-out;
+}
+
+@keyframes dropdown-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.user-dropdown-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 11px;
+}
+
+.user-dropdown-heading strong {
+  color: #203D30;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.user-dropdown-heading span {
+  color: #849188;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.user-dropdown-divider {
+  height: 1px;
+  margin: 6px 0;
+  background: #EAF0EC;
+}
+
+.user-dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: #37483D;
+  transition: background 0.2s, color 0.2s;
+}
+
+.user-dropdown button span {
+  width: 20px;
+  color: #31845A;
+  font-size: 17px;
+  text-align: center;
+}
+
+.user-dropdown button:hover {
+  background: #F0F6F2;
+  color: #176B4D;
+}
+
+.user-dropdown .logout-button {
+  color: #B42318;
+}
+
+.user-dropdown .logout-button span {
+  color: #B42318;
+}
+
+.user-dropdown .logout-button:hover {
+  background: #FFF1F0;
+}
+
+/* ========================================
+   BIENVENIDA DEL ESTUDIANTE
+======================================== */
+
 .welcome {
-  margin-bottom: 30px;
+  padding: 48px;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #176B4D, #21865F);
+  color: white;
+  margin-bottom: 32px;
+  box-shadow: 0 10px 25px rgba(23, 107, 77, 0.13);
+}
+
+.welcome-label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #D5EDE0;
+  margin-bottom: 15px;
 }
 
 .welcome h1 {
-  font-size: 30px;
-  margin-bottom: 10px;
+  font-size: 36px;
+  margin: 0 0 8px;
+}
+
+.welcome h2 {
+  font-size: 25px;
+  margin: 0 0 12px;
 }
 
 .welcome p {
-  color: #6b7280;
-  font-size: 16px;
-}
-
-/* Tarjeta del curso */
-.course {
-  background-color: #ffffff;
-  padding: 30px;
-  border-radius: 12px;
-  margin-bottom: 35px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
-}
-
-.course h2 {
-  font-size: 23px;
-  margin-bottom: 12px;
-}
-
-.course p {
-  color: #6b7280;
+  max-width: 570px;
+  line-height: 1.7;
+  color: #EFF8F2;
   margin-bottom: 25px;
 }
 
-/* Progreso */
+.welcome-button {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 9px;
+  background: white;
+  color: #176B4D;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.welcome-button:hover {
+  background: #E8F5EE;
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   TARJETA DEL CURSO DEL ESTUDIANTE
+======================================== */
+
+.course {
+  padding: 28px;
+  margin-bottom: 35px;
+  background: white;
+  border: 1px solid #E5EDE8;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+.course h2 {
+  margin: 0 0 12px;
+  color: #203D30;
+  font-size: 23px;
+}
+
+.course > p {
+  color: #64756B;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+/* ========================================
+   PROGRESO DEL CURSO
+======================================== */
+
 .progress {
   margin-bottom: 25px;
 }
@@ -107,74 +332,693 @@ body {
   justify-content: space-between;
   margin-bottom: 10px;
   font-size: 14px;
+  color: #64756B;
+}
+
+.progress-info strong {
+  color: #21865F;
 }
 
 .progress-bar {
+  width: 100%;
   height: 9px;
-  background-color: #e5e7eb;
-  border-radius: 10px;
+  background: #E5EDE8;
+  border-radius: 20px;
   overflow: hidden;
 }
 
 .progress-value {
   width: 0%;
   height: 100%;
-  background-color: #2563eb;
+  background: #21865F;
+  border-radius: 20px;
 }
 
-/* Botón */
 .course button {
-  background-color: #2563eb;
+  padding: 12px 20px;
+  background: #21865F;
   color: white;
   border: none;
-  padding: 12px 22px;
-  border-radius: 7px;
-  cursor: pointer;
+  border-radius: 8px;
   font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
 }
 
 .course button:hover {
-  background-color: #1d4ed8;
+  background: #176B4D;
 }
 
-/* Unidades */
-.units h2 {
-  font-size: 22px;
+/* ========================================
+   LISTA DE UNIDADES DEL ESTUDIANTE
+======================================== */
+
+.units {
+  margin-top: 35px;
+}
+
+.units > h2 {
+  color: #203D30;
+  font-size: 23px;
   margin-bottom: 20px;
 }
 
+.unit-container {
+  margin-bottom: 14px;
+  background: white;
+  border: 1px solid #E2EBE5;
+  border-radius: 13px;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+
+.unit-container:hover {
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
 .unit {
-  background-color: #ffffff;
-  padding: 22px;
-  border-radius: 10px;
-  margin-bottom: 15px;
+  width: 100%;
+  padding: 20px 22px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  border: 1px solid #e5e7eb;
+  justify-content: space-between;
+  gap: 20px;
+  text-align: left;
+  background: white;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
 }
 
 .unit h3 {
+  margin: 0 0 7px;
+  color: #263D31;
   font-size: 16px;
-  margin-bottom: 8px;
 }
 
 .unit p {
-  color: #6b7280;
+  margin: 0;
+  color: #64756B;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.unit > span {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #E8F5EE;
+  color: #176B4D;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ========================================
+   LECCIONES DEL ESTUDIANTE
+======================================== */
+
+.lessons {
+  padding: 10px 22px 18px;
+  background: #F7FAF8;
+  border-top: 1px solid #E2EBE5;
+}
+
+.lesson {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 12px;
+  border-bottom: 1px solid #E8EFEA;
+}
+
+.lesson:last-child {
+  border-bottom: none;
+}
+
+.lesson span {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #E8F5EE;
+  color: #176B4D;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.lesson p {
+  margin: 0;
+  color: #33483C;
   font-size: 14px;
 }
 
-.unit span {
-  color: #2563eb;
-  font-size: 13px;
-  white-space: nowrap;
+/* ========================================
+   PANEL DEL PROFESOR
+======================================== */
+
+.teacher-layout {
+  min-height: calc(100vh - 76px);
+  display: flex;
+  background: #F5F8F6;
 }
 
-/* Adaptación a pantallas pequeñas */
-@media (max-width: 700px) {
+/* ========================================
+   BARRA LATERAL
+======================================== */
+
+.teacher-sidebar {
+  width: 245px;
+  flex-shrink: 0;
+  background: #176B4D;
+  border-right: none;
+  padding: 30px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-heading {
+  padding: 0 12px;
+  margin-bottom: 25px;
+}
+
+.sidebar-heading span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #B7DCCB;
+}
+
+.teacher-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.teacher-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 14px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #E0F0E8;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.teacher-nav-link span {
+  width: 20px;
+  font-size: 18px;
+  text-align: center;
+}
+
+.teacher-nav-link:hover,
+.teacher-nav-link.active {
+  background: #21865F;
+  color: #FFFFFF;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 18px 12px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sidebar-footer span {
+  display: block;
+  margin-top: 5px;
+  color: #B7DCCB;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* ========================================
+   ÁREA PRINCIPAL DEL PROFESOR
+======================================== */
+
+.teacher-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.teacher-topbar {
+  min-height: 76px;
+  padding: 15px 4%;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E5EDE8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.teacher-topbar > div:first-child > span {
+  color: #8B9B90;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.teacher-topbar h1 {
+  margin: 4px 0 0;
+  color: #203D30;
+  font-size: 20px;
+}
+
+.teacher-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #33483C;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.teacher-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #E8F5EE;
+  color: #176B4D;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+/* ========================================
+   CONTENIDO DEL PANEL
+======================================== */
+
+.teacher-content {
+  width: min(1150px, 92%);
+  margin: 0 auto;
+  padding: 32px 0 50px;
+}
+
+/* ========================================
+   BIENVENIDA DEL PROFESOR
+======================================== */
+
+.teacher-welcome {
+  padding: 34px;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #176B4D, #21865F);
+  color: white;
+  margin-bottom: 35px;
+  box-shadow: 0 8px 20px rgba(23, 107, 77, 0.12);
+}
+
+.teacher-welcome span {
+  color: #D5EDE0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.teacher-welcome h2 {
+  margin: 12px 0 8px;
+  font-size: 28px;
+}
+
+.teacher-welcome p {
+  max-width: 550px;
+  margin: 0;
+  color: #EFF8F2;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   ENCABEZADOS DE SECCIÓN
+======================================== */
+
+.teacher-section-heading {
+  margin-bottom: 22px;
+}
+
+.teacher-section-heading h2,
+.teacher-quick-actions h2 {
+  margin: 0 0 7px;
+  color: #203D30;
+  font-size: 21px;
+}
+
+.teacher-section-heading p {
+  margin: 0;
+  color: #829187;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   TARJETAS DE ESTADÍSTICAS
+======================================== */
+
+.teacher-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 35px;
+}
+
+.teacher-stat-card {
+  padding: 23px;
+  background: #FFFFFF;
+  border: 1px solid #E5EDE8;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(15, 42, 28, 0.03);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.teacher-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(15, 42, 28, 0.07);
+}
+
+.stat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.stat-icon.blue {
+  background: #E8F5EE;
+  color: #176B4D;
+}
+
+.stat-icon.purple {
+  background: #EDE9FE;
+  color: #7C3AED;
+}
+
+.stat-icon.orange {
+  background: #FFF1DF;
+  color: #D97706;
+}
+
+.teacher-stat-card > span {
+  display: block;
+  color: #64756B;
+  font-size: 13px;
+}
+
+.teacher-stat-card strong {
+  display: block;
+  margin: 8px 0 4px;
+  color: #203D30;
+  font-size: 30px;
+}
+
+.teacher-stat-card small {
+  color: #91A096;
+  font-size: 12px;
+}
+
+/* ========================================
+   ACCESOS RÁPIDOS
+======================================== */
+
+.teacher-quick-actions {
+  padding: 25px;
+  background: #FFFFFF;
+  border: 1px solid #E5EDE8;
+  border-radius: 14px;
+}
+
+.teacher-quick-actions h2 {
+  margin-bottom: 20px;
+}
+
+.quick-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.quick-actions-grid button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  background: #FFFFFF;
+  border: 1px solid #E2EBE5;
+  border-radius: 11px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: 0.2s;
+}
+
+.quick-actions-grid button:hover {
+  border-color: #83BFA1;
+  background: #F7FBF8;
+  transform: translateY(-2px);
+}
+
+.quick-actions-grid button > span {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #E8F5EE;
+  color: #176B4D;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.quick-actions-grid strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #33483C;
+  font-size: 13px;
+}
+
+.quick-actions-grid small {
+  color: #91A096;
+  font-size: 11px;
+}
+
+/* ========================================
+   MIS CURSOS
+======================================== */
+
+.teacher-course-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.teacher-course-card {
+  padding: 24px;
+  background: #FFFFFF;
+  border: 1px solid #E2EBE5;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.teacher-course-card:hover {
+  transform: translateY(-3px);
+  border-color: #83BFA1;
+  box-shadow: 0 8px 22px rgba(23, 107, 77, 0.08);
+}
+
+.teacher-course-label {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #E8F5EE;
+  color: #176B4D;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+
+.teacher-course-card h3 {
+  margin: 17px 0 9px;
+  color: #203D30;
+  font-size: 19px;
+}
+
+.teacher-course-card p {
+  color: #64756B;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.teacher-course-status {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: #E8F5EE;
+  color: #176B4D;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.teacher-course-action {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #E8EFEA;
+  color: #21865F;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ========================================
+   ADMINISTRACIÓN DEL CURSO
+======================================== */
+
+.teacher-course-detail > button,
+.teacher-unit-detail > button,
+.teacher-lesson-detail > button {
+  margin-bottom: 25px;
+  padding: 10px 15px;
+  background: #FFFFFF;
+  border: 1px solid #DCE8E0;
+  border-radius: 8px;
+  color: #176B4D;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.teacher-course-detail > button:hover,
+.teacher-unit-detail > button:hover,
+.teacher-lesson-detail > button:hover {
+  background: #E8F5EE;
+  border-color: #83BFA1;
+}
+
+.teacher-course-detail > h3,
+.teacher-unit-detail > h3 {
+  margin: 28px 0 16px;
+  color: #203D30;
+  font-size: 17px;
+}
+
+.teacher-course-detail > article,
+.teacher-unit-detail > article {
+  padding: 21px 23px;
+  margin-bottom: 13px;
+  background: #FFFFFF;
+  border: 1px solid #E2EBE5;
+  border-radius: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.teacher-course-detail > article:hover,
+.teacher-unit-detail > article:hover {
+  border-color: #83BFA1;
+  box-shadow: 0 4px 14px rgba(23, 107, 77, 0.06);
+}
+
+.teacher-course-detail > article h4,
+.teacher-unit-detail > article h4 {
+  margin: 0 0 9px;
+  color: #263D31;
+  font-size: 15px;
+}
+
+.teacher-course-detail > article p,
+.teacher-unit-detail > article p {
+  color: #718177;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.teacher-course-detail > article span,
+.teacher-unit-detail > article span {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #E8F5EE;
+  color: #176B4D;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ========================================
+   CONTENIDO DE LA LECCIÓN
+======================================== */
+
+.teacher-lesson-content {
+  padding: 28px;
+  background: #FFFFFF;
+  border: 1px solid #E2EBE5;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(15, 42, 28, 0.03);
+}
+
+.teacher-lesson-content h3 {
+  margin: 0 0 18px;
+  color: #203D30;
+  font-size: 18px;
+}
+
+.teacher-lesson-content p {
+  color: #526359;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.teacher-lesson-content span {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #E8F5EE;
+  color: #176B4D;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ========================================
+   RESPONSIVO
+======================================== */
+
+@media (max-width: 900px) {
+  .teacher-sidebar {
+    width: 205px;
+  }
+
+  .teacher-stats {
+    gap: 12px;
+  }
+
+  .teacher-stat-card {
+    padding: 17px;
+  }
+}
+
+@media (max-width: 768px) {
   .header {
-    padding: 15px 5%;
-    height: auto;
+    padding: 15px 4%;
     flex-wrap: wrap;
     gap: 15px;
   }
@@ -182,22 +1026,513 @@ body {
   .navigation {
     order: 3;
     width: 100%;
-    gap: 15px;
-    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
   }
 
   .main {
-    width: 90%;
-    margin: 25px auto;
+    width: 92%;
+    padding-top: 25px;
+  }
+
+  .welcome {
+    padding: 32px 25px;
   }
 
   .welcome h1 {
-    font-size: 24px;
+    font-size: 30px;
+  }
+
+  .welcome h2 {
+    font-size: 21px;
+  }
+
+  .course {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 650px) {
+  .teacher-layout {
+    flex-direction: column;
+  }
+
+  .teacher-sidebar {
+    width: 100%;
+    padding: 15px;
+    border-right: none;
+    border-bottom: 1px solid #E5EDE8;
+  }
+
+  .teacher-navigation {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .teacher-nav-link {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
+  .teacher-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-actions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .teacher-course-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .teacher-content {
+    padding-top: 22px;
+  }
+
+  .teacher-welcome {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    font-size: 18px;
+  }
+
+  .user-menu-button {
+    gap: 6px;
+    padding: 5px;
+  }
+
+  .navigation {
+    gap: 15px;
+  }
+
+  .navigation a {
+    font-size: 12px;
+  }
+
+  .welcome {
+    padding: 27px 20px;
+  }
+
+  .welcome h1 {
+    font-size: 27px;
+  }
+
+  .welcome h2 {
+    font-size: 19px;
   }
 
   .unit {
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .unit h3 {
+    font-size: 14px;
+  }
+
+  .unit p {
+    font-size: 12px;
+  }
+
+  .unit > span {
+    font-size: 10px;
+    padding: 6px 9px;
+  }
+
+  .teacher-topbar h1 {
+    font-size: 17px;
+  }
+
+  .teacher-profile {
+    font-size: 12px;
+  }
+
+  .teacher-welcome h2 {
+    font-size: 24px;
+  }
+}
+
+/* ========================================
+   FORMULARIO PARA CREAR CURSOS
+======================================== */
+
+.teacher-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.teacher-section-heading > button {
+  flex-shrink: 0;
+  padding: 12px 19px;
+  background: #21865F;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.teacher-section-heading > button:hover {
+  background: #176B4D;
+  transform: translateY(-2px);
+}
+
+.teacher-create-course-form {
+  padding: 28px;
+  margin-bottom: 28px;
+  background: #FFFFFF;
+  border: 1px solid #DCE8E0;
+  border-radius: 15px;
+  box-shadow: 0 5px 18px rgba(23, 107, 77, 0.05);
+  animation: course-form-appear 0.2s ease-out;
+}
+
+@keyframes course-form-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.teacher-create-course-form h3 {
+  margin: 0 0 8px;
+  color: #203D30;
+  font-size: 19px;
+}
+
+.teacher-create-course-form > div:first-child p {
+  margin: 0 0 25px;
+  color: #829187;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.teacher-course-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.teacher-course-field label {
+  color: #33483C;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.teacher-course-field input,
+.teacher-course-field textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #DCE8E0;
+  border-radius: 9px;
+  background: #FCFDFC;
+  color: #263D31;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.teacher-course-field input:focus,
+.teacher-course-field textarea:focus {
+  border-color: #21865F;
+  box-shadow: 0 0 0 3px rgba(33, 134, 95, 0.10);
+}
+
+.teacher-course-field input::placeholder,
+.teacher-course-field textarea::placeholder {
+  color: #A0ADA4;
+}
+
+.teacher-course-field textarea {
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.6;
+}
+
+.teacher-course-draft-notice {
+  padding: 12px 15px;
+  margin: 5px 0 22px;
+  background: #F0F6F2;
+  border-radius: 8px;
+  color: #526B5B;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.teacher-create-course-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.teacher-create-course-actions button {
+  padding: 11px 19px;
+  border: 1px solid #DCE8E0;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #526359;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.teacher-create-course-actions button:last-child {
+  background: #21865F;
+  border-color: #21865F;
+  color: #FFFFFF;
+}
+
+.teacher-create-course-actions button:hover:not(:disabled) {
+  filter: brightness(0.94);
+}
+
+.teacher-create-course-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.teacher-course-success {
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  border: 1px solid #B9DEC8;
+  border-radius: 9px;
+  background: #EFF8F2;
+  color: #176B4D;
+  font-size: 13px;
+}
+
+.teacher-course-error {
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  border: 1px solid #F2C6C2;
+  border-radius: 9px;
+  background: #FFF4F3;
+  color: #B42318;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .teacher-section-heading {
     align-items: flex-start;
     flex-direction: column;
-    gap: 12px;
+  }
+
+  .teacher-create-course-form {
+    padding: 20px;
+  }
+
+  .teacher-create-course-actions {
+    flex-direction: column-reverse;
+  }
+
+  .teacher-create-course-actions button {
+    width: 100%;
+  }
+}
+
+/* ========================================
+   EDICIÓN DE INFORMACIÓN DEL CURSO
+======================================== */
+
+.teacher-course-edit-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px;
+  margin: 25px 0 30px;
+  background: #FFFFFF;
+  border: 1px solid #E2EBE5;
+  border-radius: 13px;
+}
+
+.teacher-course-edit-section h3 {
+  margin: 0 0 7px;
+  color: #203D30;
+  font-size: 17px;
+}
+
+.teacher-course-edit-section > div > p {
+  margin: 0;
+  color: #829187;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.teacher-course-edit-section > button {
+  flex-shrink: 0;
+  padding: 11px 18px;
+  background: #21865F;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.teacher-course-edit-section > button:hover {
+  background: #176B4D;
+}
+
+.teacher-course-edit-section form {
+  width: 100%;
+}
+
+.teacher-course-edit-section form > h3 {
+  margin-bottom: 22px;
+}
+
+.teacher-course-edit-section .teacher-course-field {
+  margin-bottom: 18px;
+}
+
+.teacher-course-edit-section .teacher-create-course-actions {
+  margin-top: 22px;
+}
+
+@media (max-width: 600px) {
+  .teacher-course-edit-section {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .teacher-course-edit-section > button {
+    width: 100%;
+  }
+}
+
+/* ========================================
+   GESTIÓN DE CURSOS
+======================================== */
+
+.teacher-course-group-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 30px 0 18px;
+}
+
+.teacher-course-group-heading h3 {
+  margin: 0;
+  color: #203D30;
+  font-size: 19px;
+}
+
+.teacher-course-group-heading span {
+  color: #829187;
+  font-size: 13px;
+}
+
+.teacher-course-manage-button {
+  display: block;
+  width: 100%;
+  margin-top: 18px;
+  padding: 11px;
+  background: #21865F;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.teacher-course-manage-button:hover {
+  background: #176B4D;
+}
+
+.teacher-course-management-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.teacher-course-management-actions button {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.teacher-course-archive-button {
+  background: #F1F6F2;
+  color: #416A50;
+  border: 1px solid #D6E5DA;
+}
+
+.teacher-course-archive-button:hover {
+  background: #E4EFE7;
+}
+
+.teacher-course-restore-button {
+  background: #E8F5ED;
+  color: #176B4D;
+  border: 1px solid #B9DCC7;
+}
+
+.teacher-course-restore-button:hover {
+  background: #D8EDE0;
+}
+
+.teacher-course-delete-button {
+  background: #FFFFFF;
+  color: #B64242;
+  border: 1px solid #E8CACA;
+}
+
+.teacher-course-delete-button:hover {
+  background: #FFF1F1;
+  border-color: #DDAAAA;
+}
+
+.teacher-course-management-actions button:disabled,
+.teacher-course-manage-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.teacher-archived-courses {
+  margin-top: 45px;
+  padding-top: 15px;
+  border-top: 1px solid #E2EBE5;
+}
+
+@media (max-width: 600px) {
+  .teacher-course-group-heading {
+    align-items: flex-start;
+    gap: 10px;
   }
 }

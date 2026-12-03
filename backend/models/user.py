@@ -1,3 +1,4 @@
+
 from sqlalchemy import Column, Integer, String, Enum, TIMESTAMP, text
 from sqlalchemy.orm import relationship
 
@@ -29,3 +30,8 @@ class User(Base):
     exercise_attempts = relationship("ExerciseAttempt", back_populates="user")
     assessment_attempts = relationship("AssessmentAttempt", back_populates="user")
     lesson_progress = relationship("LessonProgress", back_populates="user")
+
+    library_resources = relationship(
+        "LibraryResource",
+        back_populates="user"
+    )

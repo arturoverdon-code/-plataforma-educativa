@@ -1,0 +1,238 @@
+
+.teacher-content-workspace {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.teacher-content-workspace .teacher-section-heading {
+  margin-bottom: 0;
+}
+
+.teacher-content-workspace .teacher-section-heading > div > span {
+  display: block;
+  margin-bottom: 8px;
+  color: #27845B;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.teacher-content-workspace .teacher-section-heading h2 {
+  margin: 0 0 8px;
+  color: #183B2B;
+  font-size: 26px;
+}
+
+.teacher-content-workspace .teacher-section-heading p {
+  margin: 0;
+  color: #718078;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.content-selection-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: #FFFFFF;
+  border: 1px solid #E1EAE4;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(30, 75, 48, 0.035);
+}
+
+.content-step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #E9F5ED;
+  color: #27845B;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.content-selection-heading h3 {
+  margin: 0 0 5px;
+  color: #234735;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.content-selection-heading p {
+  margin: 0;
+  color: #7A8980;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.content-selection-card select,
+.content-create-lesson-form input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid #DCE7DF;
+  border-radius: 9px;
+  outline: none;
+  background: #FFFFFF;
+  color: #294536;
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.content-selection-card select:focus,
+.content-create-lesson-form input:focus {
+  border-color: #36966B;
+  box-shadow: 0 0 0 3px rgba(54, 150, 107, 0.12);
+}
+
+.content-selection-card select:disabled,
+.content-create-lesson-form input:disabled {
+  background: #F5F8F5;
+  cursor: not-allowed;
+}
+
+.content-create-lesson-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.content-create-lesson-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+.content-create-lesson-form button {
+  min-height: 46px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 9px;
+  background: #27845B;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.content-create-lesson-form button:hover {
+  background: #1D6E49;
+  transform: translateY(-1px);
+}
+
+.content-create-lesson-form button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.content-lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.content-lesson-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid #E6EEE8;
+  border-radius: 10px;
+  background: #FAFCFA;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.content-lesson-item:hover {
+  border-color: #B9DCC6;
+  background: #F5FAF6;
+}
+
+.content-lesson-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.content-lesson-item strong {
+  color: #294536;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.content-lesson-item button {
+  flex-shrink: 0;
+  padding: 9px 13px;
+  border: 1px solid #CDE2D3;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #27845B;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.content-lesson-item button:hover {
+  background: #EAF5ED;
+  border-color: #91C5A1;
+}
+
+.teacher-content-workspace .teacher-course-error,
+.teacher-content-workspace .teacher-course-success {
+  margin: 0;
+  padding: 12px 15px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.teacher-content-workspace .teacher-course-error {
+  border: 1px solid #F0CACA;
+  background: #FFF5F5;
+  color: #B83B3B;
+}
+
+.teacher-content-workspace .teacher-course-success {
+  border: 1px solid #CBE6D1;
+  background: #F1FAF3;
+  color: #287647;
+}
+
+@media (max-width: 650px) {
+  .content-selection-card {
+    padding: 18px;
+  }
+
+  .content-create-lesson-form {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .content-create-lesson-form button {
+    width: 100%;
+  }
+
+  .content-lesson-item {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .content-lesson-item button {
+    width: 100%;
+  }
+
+  .teacher-content-workspace .teacher-section-heading h2 {
+    font-size: 22px;
+  }
+}

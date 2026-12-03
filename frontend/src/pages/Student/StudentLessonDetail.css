@@ -1,0 +1,306 @@
+
+/* CONTENEDOR PRINCIPAL */
+
+.student-lesson-detail {
+  width: 100%;
+  animation: studentLessonFade 0.3s ease;
+}
+
+@keyframes studentLessonFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* BOTÓN VOLVER */
+
+.student-lesson-back {
+  padding: 9px 15px;
+  margin-bottom: 25px;
+  border: 1px solid #DCE8DF;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #315443;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.student-lesson-back:hover {
+  background: #EAF4ED;
+  border-color: #9BC8A9;
+}
+
+/* ENCABEZADO */
+
+.student-lesson-header {
+  padding: 28px 30px;
+  margin-bottom: 25px;
+  border: 1px solid #DCE8DF;
+  border-radius: 13px;
+  background: #FFFFFF;
+}
+
+.student-lesson-header > span {
+  color: #39845D;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.student-lesson-header h2 {
+  margin: 10px 0;
+  color: #183F2D;
+  font-size: 28px;
+}
+
+.student-lesson-header p {
+  margin: 0;
+  color: #718579;
+  font-size: 13px;
+}
+
+/* PANEL DEL CONTENIDO */
+
+.student-lesson-panel {
+  min-width: 0;
+  padding: 35px;
+  border: 1px solid #DCE8DF;
+  border-radius: 13px;
+  background: #FFFFFF;
+  overflow: hidden;
+}
+
+/* VISOR TIPTAP */
+
+.student-lesson-editor {
+  width: 100%;
+  min-width: 0;
+}
+
+.student-lesson-content {
+  width: 100%;
+  min-width: 0;
+}
+
+.student-lesson-content .tiptap {
+  color: #34483B;
+  font-size: 16px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+  outline: none;
+}
+
+/* TÍTULOS */
+
+.student-lesson-content .tiptap h1,
+.student-lesson-content .tiptap h2,
+.student-lesson-content .tiptap h3 {
+  margin: 30px 0 14px;
+  color: #204C35;
+  line-height: 1.35;
+}
+
+.student-lesson-content .tiptap h1 {
+  font-size: 27px;
+}
+
+.student-lesson-content .tiptap h2 {
+  font-size: 23px;
+}
+
+.student-lesson-content .tiptap h3 {
+  font-size: 19px;
+}
+
+/* PÁRRAFOS Y LISTAS */
+
+.student-lesson-content .tiptap p {
+  margin: 0 0 18px;
+}
+
+.student-lesson-content .tiptap ul,
+.student-lesson-content .tiptap ol {
+  padding-left: 28px;
+  margin: 16px 0 22px;
+}
+
+.student-lesson-content .tiptap li {
+  padding-left: 5px;
+  margin-bottom: 7px;
+}
+
+/* BLOQUES DE CÓDIGO */
+
+.student-lesson-content .tiptap pre {
+  padding: 20px;
+  margin: 22px 0;
+  border: 1px solid #DCE8DF;
+  border-radius: 10px;
+  background: #F3F7F4;
+  overflow-x: auto;
+}
+
+.student-lesson-content .tiptap pre code {
+  color: #244A35;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* CITAS */
+
+.student-lesson-content .tiptap blockquote {
+  padding: 12px 20px;
+  margin: 22px 0;
+  border-left: 4px solid #39845D;
+  background: #F2F7F3;
+  color: #526B5B;
+}
+
+/* IMÁGENES */
+
+.student-lesson-content .lesson-image-figure {
+  max-width: 100%;
+  margin: 28px auto;
+  text-align: center;
+}
+
+.student-lesson-content .lesson-image-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 9px;
+}
+
+.student-lesson-content .lesson-image-caption {
+  margin-top: 10px;
+  color: #718579;
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* TABLAS */
+
+.student-lesson-content .tiptap table {
+  width: 100%;
+  margin: 25px 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  overflow: hidden;
+}
+
+.student-lesson-content .tiptap th,
+.student-lesson-content .tiptap td {
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid #D5E2D9;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.student-lesson-content .tiptap th {
+  background: #EAF4ED;
+  color: #244A35;
+  font-weight: 700;
+}
+
+.student-lesson-content .tiptap td {
+  background: #FFFFFF;
+}
+
+/* FÓRMULAS MATEMÁTICAS */
+
+.student-lesson-content .tiptap .Tiptap-mathematics-render,
+.student-lesson-content .tiptap .Tiptap-mathematics-render--block {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.student-lesson-content .tiptap .Tiptap-mathematics-render--block {
+  padding: 18px 10px;
+  margin: 22px 0;
+  text-align: center;
+}
+
+/* VIDEOS */
+
+.student-lesson-content .tiptap div[data-youtube-video] {
+  width: 100%;
+  margin: 28px 0;
+}
+
+.student-lesson-content .tiptap div[data-youtube-video] iframe {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  margin: 0 auto;
+  border: none;
+  border-radius: 10px;
+}
+
+/* ENLACES */
+
+.student-lesson-content .tiptap a {
+  color: #176B4D;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ESTADOS */
+
+.student-lesson-feedback {
+  padding: 18px;
+  color: #718579;
+  text-align: center;
+}
+
+.student-lesson-error {
+  padding: 15px;
+  border: 1px solid #E8BABA;
+  border-radius: 8px;
+  background: #FFF1F1;
+  color: #A83232;
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 700px) {
+  .student-lesson-header {
+    padding: 22px;
+  }
+
+  .student-lesson-header h2 {
+    font-size: 23px;
+  }
+
+  .student-lesson-panel {
+    padding: 20px;
+  }
+
+  .student-lesson-content .tiptap {
+    font-size: 15px;
+  }
+
+  .student-lesson-content .tiptap h1 {
+    font-size: 23px;
+  }
+
+  .student-lesson-content .tiptap h2 {
+    font-size: 20px;
+  }
+
+  .student-lesson-content .tiptap h3 {
+    font-size: 17px;
+  }
+}
